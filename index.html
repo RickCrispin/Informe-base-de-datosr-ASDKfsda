@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe Tecnico - Data Warehouse Retail S.A.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck">
+    <section class="slide cover">
+      <div class="cover-grid">
+        <div class="brand-block">
+          <img class="logo-main" src="assets/pdf-image-01.png" alt="Universidad Continental">
+          <p class="year">"Ano de la Esperanza y el Fortalecimiento de la Democracia"</p>
+        </div>
+        <div class="cover-title">
+          <p class="kicker">Informe tecnico</p>
+          <h1>Propuesta de implementacion de un DWH en nuestra empresa</h1>
+          <div class="cover-meta">
+            <div>
+              <span>Asignatura</span>
+              <strong>Base de Datos 2</strong>
+            </div>
+            <div>
+              <span>Docente</span>
+              <strong>Richard Yuri Mercado Rivas</strong>
+            </div>
+            <div>
+              <span>Sede</span>
+              <strong>Huancayo</strong>
+            </div>
+          </div>
+        </div>
+        <aside class="team-card">
+          <h2>Integrantes</h2>
+          <ul>
+            <li>Munoz De La Cruz Marco Antonio</li>
+            <li>Ccente Mejia Jose Carlos</li>
+            <li>Guillermo Erazo Enrique</li>
+            <li>Crispin Bendezu Rick Bernie</li>
+            <li>Chuquimantari Avila Jairo Sam</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide agenda">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">Contenido</p>
+          <h2>Indice del informe</h2>
+        </div>
+      </header>
+      <div class="toc-grid">
+        <ol>
+          <li><span>01</span> Introduccion y objetivos</li>
+          <li><span>02</span> Conceptos basicos, arquitectura y aplicaciones de DWH y BI</li>
+          <li><span>03</span> Proceso ETL: definicion, fases y herramientas</li>
+          <li><span>04</span> Modelado dimensional y diseno de tablas</li>
+        </ol>
+        <ol start="5">
+          <li><span>05</span> Estrategias de rendimiento y escalabilidad</li>
+          <li><span>06</span> Evaluacion del impacto y conclusiones</li>
+          <li><span>07</span> Anexos</li>
+          <li><span>08</span> Referencias bibliograficas</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">01</p>
+          <h2>Introduccion y objetivos</h2>
+        </div>
+      </header>
+      <div class="two-column">
+        <article>
+          <h3>Contexto de Retail S.A.</h3>
+          <p>Retail S.A. es una organizacion en crecimiento dedicada a la comercializacion de productos de consumo masivo a nivel nacional. Actualmente, los datos generados por sus operaciones se encuentran aislados en sistemas transaccionales heterogeneos: tiendas fisicas con registros locales y una plataforma de comercio electronico independiente.</p>
+          <p>Esta dispersion impide que la alta gerencia disponga de una vision unificada, ralentiza la generacion de informes comerciales estrategicos y eleva el riesgo de quiebres de stock y perdida de oportunidades de mercado.</p>
+        </article>
+        <aside class="highlight-panel">
+          <h3>Objetivo general</h3>
+          <p>Disenar una solucion tecnica e integral de Data Warehouse y Business Intelligence que unifique los origenes de datos operacionales en un repositorio analitico centralizado.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">01</p>
+          <h2>Objetivos especificos</h2>
+        </div>
+      </header>
+      <div class="objective-grid">
+        <article>
+          <span>01</span>
+          <h3>Arquitectura BI</h3>
+          <p>Establecer la arquitectura de Business Intelligence, definiendo sus componentes clave y su aplicacion en la realidad de la empresa.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Proceso ETL</h3>
+          <p>Estructurar las fases de extraccion, transformacion y carga para asegurar calidad y consistencia en los datos migrados.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Modelo dimensional</h3>
+          <p>Disenar un modelo optimo bajo esquema en estrella mediante codigo DDL estandar.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Optimizacion</h3>
+          <p>Proponer scripts con vistas materializadas y particionamiento fisico para asegurar rendimiento y escalabilidad.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">02</p>
+          <h2>Arquitectura de DWH y BI</h2>
+        </div>
+      </header>
+      <div class="architecture">
+        <article>
+          <span>DWH</span>
+          <h3>Data Warehouse centralizado</h3>
+          <p>Repositorio orientado al tema, integrado, variable en el tiempo y no volatil. Recopila el historico de ventas de tiendas fisicas y lo sincroniza con el flujo transaccional del e-commerce.</p>
+        </article>
+        <article>
+          <span>DM</span>
+          <h3>Data Mart de Finanzas</h3>
+          <p>Subconjunto especializado para consultar proyecciones, rentabilidad y margenes mensuales sin sobrecargar la base principal ni interferir con otras areas.</p>
+        </article>
+        <article>
+          <span>BI</span>
+          <h3>Visualizacion OLAP</h3>
+          <p>Interfaz de analisis multidimensional para cuadros de mando de gerencia comercial con indicadores como ticket promedio, retencion de clientes y top de productos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">03</p>
+          <h2>Proceso ETL</h2>
+        </div>
+      </header>
+      <div class="etl-flow">
+        <article>
+          <span>Extract</span>
+          <h3>Extraccion</h3>
+          <p>Captura datos desde ERP, CRM y archivos planos. Se programa de manera incremental y nocturna para proteger el rendimiento de produccion.</p>
+        </article>
+        <article>
+          <span>Transform</span>
+          <h3>Transformacion</h3>
+          <p>Aplica reglas de negocio: conversion de moneda, estandarizacion de clientes y homologacion de codigos SKU de proveedores distintos.</p>
+        </article>
+        <article>
+          <span>Load</span>
+          <h3>Carga</h3>
+          <p>Inserta registros limpios en el DWH, identificando solo filas creadas o modificadas en las ultimas 24 horas.</p>
+        </article>
+      </div>
+      <div class="tools-strip">
+        <strong>Herramientas seleccionadas:</strong>
+        <span>Apache Hop para diseno visual de flujos</span>
+        <span>AWS Glue para ejecucion serverless escalable</span>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">04</p>
+          <h2>Modelo dimensional en estrella</h2>
+        </div>
+      </header>
+      <div class="two-column model-layout">
+        <article>
+          <h3>Justificacion del diseno</h3>
+          <p>El Data Warehouse requiere desnormalizacion intencional para reducir combinaciones de tablas y acelerar consultas analiticas complejas sobre millones de registros.</p>
+          <div class="mini-table">
+            <div><strong>dim_tiempo</strong><span>fecha, anio, trimestre, mes, nombre_mes, dia_semana</span></div>
+            <div><strong>dim_producto</strong><span>sku, producto, categoria, marca, precio_lista</span></div>
+            <div><strong>dim_tienda</strong><span>tienda, ciudad, region, gerente_tienda</span></div>
+            <div><strong>hecho_ventas</strong><span>cantidad_vendida, monto_total, descuento_aplicado</span></div>
+          </div>
+        </article>
+        <figure class="image-frame">
+          <img src="assets/pdf-image-03.png" alt="Diagrama entidad-relacion del modelo estrella">
+          <figcaption>Evidencia de modelado: diagrama entidad-relacion.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide code-slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">04</p>
+          <h2>DDL del Data Warehouse</h2>
+        </div>
+      </header>
+      <pre><code>CREATE DATABASE dwh_retail_sa;
+
+CREATE TABLE dim_tiempo (
+  id_tiempo INT PRIMARY KEY,
+  fecha DATE NOT NULL,
+  anio INT NOT NULL,
+  trimestre INT NOT NULL,
+  mes INT NOT NULL,
+  nombre_mes VARCHAR(20) NOT NULL,
+  dia_semana VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE dim_producto (
+  id_producto INT PRIMARY KEY,
+  codigo_sku VARCHAR(50) NOT NULL,
+  nombre_producto VARCHAR(100) NOT NULL,
+  categoria VARCHAR(50) NOT NULL,
+  marca VARCHAR(50) NOT NULL,
+  precio_lista NUMERIC(10,2) NOT NULL
+);</code></pre>
+    </section>
+
+    <section class="slide code-slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">04</p>
+          <h2>Tabla de hechos</h2>
+        </div>
+      </header>
+      <pre><code>CREATE TABLE dim_tienda (
+  id_tienda INT PRIMARY KEY,
+  nombre_tienda VARCHAR(100) NOT NULL,
+  ciudad VARCHAR(50) NOT NULL,
+  region VARCHAR(50) NOT NULL,
+  gerente_tienda VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE hecho_ventas (
+  id_venta INT IDENTITY(1,1) PRIMARY KEY,
+  id_tiempo INT NOT NULL,
+  id_producto INT NOT NULL,
+  id_tienda INT NOT NULL,
+  cantidad_vendida INT NOT NULL,
+  monto_total NUMERIC(12,2) NOT NULL,
+  descuento_aplicado NUMERIC(10,2) NOT NULL,
+  FOREIGN KEY (id_tiempo) REFERENCES dim_tiempo(id_tiempo),
+  FOREIGN KEY (id_producto) REFERENCES dim_producto(id_producto),
+  FOREIGN KEY (id_tienda) REFERENCES dim_tienda(id_tienda)
+);</code></pre>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">05</p>
+          <h2>Rendimiento y escalabilidad</h2>
+        </div>
+      </header>
+      <div class="strategy-grid">
+        <article>
+          <h3>Vistas materializadas</h3>
+          <p>Calculan una consulta compleja de antemano y almacenan el resultado fisicamente. Esto evita escanear la tabla de hechos completa cada vez que un directivo ejecuta un reporte.</p>
+          <strong>Impacto:</strong>
+          <p>Reduce tiempos de carga en herramientas de BI de minutos a milisegundos.</p>
+        </article>
+        <article>
+          <h3>Particionamiento temporal</h3>
+          <p>Divide una tabla masiva en fragmentos logicos basados en un valor temporal. Las consultas leen solo la particion necesaria y evitan revisar todo el historico.</p>
+          <strong>Impacto:</strong>
+          <p>Optimiza lecturas en disco y sostiene la escalabilidad frente al crecimiento de datos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide code-slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">05</p>
+          <h2>Vista materializada</h2>
+        </div>
+      </header>
+      <div class="code-and-image">
+        <pre><code>CREATE VIEW dbo.vw_resumen_ventas_mensual
+WITH SCHEMABINDING
+AS
+SELECT
+  t.anio,
+  t.nombre_mes,
+  p.categoria,
+  SUM(h.cantidad_vendida) AS total_unidades,
+  SUM(h.monto_total) AS total_ingresos,
+  COUNT_BIG(*) AS conteo_filas
+FROM dbo.hecho_ventas h
+JOIN dbo.dim_tiempo t ON h.id_tiempo = t.id_tiempo
+JOIN dbo.dim_producto p ON h.id_producto = p.id_producto
+GROUP BY t.anio, t.nombre_mes, p.categoria;
+
+CREATE UNIQUE CLUSTERED INDEX IX_vw_resumen_ventas_mensual
+ON dbo.vw_resumen_ventas_mensual (anio, nombre_mes, categoria);</code></pre>
+        <figure class="image-frame">
+          <img src="assets/pdf-image-04.png" alt="Evidencia de ejecucion de vista materializada">
+          <figcaption>Evidencia de rendimiento: consulta ejecutada correctamente.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide code-slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">05</p>
+          <h2>Particionamiento por rango temporal</h2>
+        </div>
+      </header>
+      <div class="code-and-image">
+        <pre><code>CREATE PARTITION FUNCTION pf_VentasPorAnio (INT)
+AS RANGE RIGHT FOR VALUES (20250101, 20260101);
+
+CREATE PARTITION SCHEME ps_VentasPorAnio
+AS PARTITION pf_VentasPorAnio
+ALL TO ([PRIMARY]);
+
+CREATE TABLE hecho_ventas_particionada (
+  id_venta INT IDENTITY(1,1),
+  id_tiempo INT NOT NULL,
+  id_producto INT NOT NULL,
+  id_tienda INT NOT NULL,
+  cantidad_vendida INT NOT NULL,
+  monto_total NUMERIC(12,2) NOT NULL,
+  descuento_aplicado NUMERIC(10,2) NOT NULL
+) ON ps_VentasPorAnio (id_tiempo);</code></pre>
+        <figure class="image-frame stacked">
+          <img src="assets/pdf-image-05.png" alt="Mensaje de esquema de particion creado">
+          <img src="assets/pdf-image-06.png" alt="Estructura de particiones en gestor de base de datos">
+          <figcaption>Evidencia de escalabilidad: esquema y funcion de particion creados.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">06</p>
+          <h2>Impacto esperado</h2>
+        </div>
+      </header>
+      <div class="impact-layout">
+        <article class="metric-card">
+          <span>Antes</span>
+          <strong>5 dias habiles</strong>
+          <p>Tiempo promedio para consolidar un informe mensual, con informacion reactiva y propensa a errores de digitacion.</p>
+        </article>
+        <article class="metric-card accent">
+          <span>Despues</span>
+          <strong>Segundos</strong>
+          <p>Consultas interactivas en Power BI con datos actualizados diariamente mediante procesos automatizados.</p>
+        </article>
+        <article class="wide-note">
+          <h3>ROI de informacion</h3>
+          <p>La gerencia comercial podra detectar caidas en ventas por region, identificar productos de baja rotacion y activar campanas promocionales en menos de 24 horas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">06</p>
+          <h2>Conclusiones</h2>
+        </div>
+      </header>
+      <div class="conclusion-grid">
+        <article>
+          <h3>Arquitectura BI</h3>
+          <p>La consolidacion de un DWH centralizado y Data Marts especializados elimina los silos de informacion operativa y establece una unica fuente de verdad.</p>
+        </article>
+        <article>
+          <h3>Integracion de datos</h3>
+          <p>El diseno metodico del proceso ETL garantiza indicadores unificados, validados tecnicamente y alineados bajo las mismas reglas de negocio.</p>
+        </article>
+        <article>
+          <h3>Modelo dimensional</h3>
+          <p>El esquema en estrella es optimo para entornos analiticos por su simplicidad estructural y velocidad de respuesta.</p>
+        </article>
+        <article>
+          <h3>Estrategias tecnicas</h3>
+          <p>El particionamiento y las vistas materializadas permiten que el ecosistema conserve agilidad operativa frente a datos masivos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide references">
+      <header class="slide-header">
+        <img src="assets/pdf-image-02.png" alt="Encabezado institucional">
+        <div>
+          <p class="kicker">07-08</p>
+          <h2>Anexos y referencias</h2>
+        </div>
+      </header>
+      <div class="two-column">
+        <article>
+          <h3>Anexo</h3>
+          <p>Simulador de dashboard para el Data Warehouse:</p>
+          <a href="https://informe-ten.vercel.app/">https://informe-ten.vercel.app/</a>
+        </article>
+        <article>
+          <h3>Referencias bibliograficas</h3>
+          <ul class="refs">
+            <li>Inmon, W. H. (2005). <em>Building the Data Warehouse</em> (4ta ed.). John Wiley & Sons.</li>
+            <li>Kimball, R., & Ross, M. (2013). <em>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</em> (3ra ed.). John Wiley & Sons.</li>
+            <li>Sherman, R. (2014). <em>Business Intelligence Guidebook: From Data Integration to Analytics</em>. Morgan Kaufmann.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

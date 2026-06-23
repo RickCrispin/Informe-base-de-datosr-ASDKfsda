@@ -1,0 +1,142 @@
+[
+  {
+    "page": 1,
+    "width": 596,
+    "height": 842,
+    "chars": 366,
+    "text": "“Año de la Esperanza y el Fortalecimiento de la\nDemocracia”\nINFORME TÉCNICO\nPropuesta de implementación de un DWH en nuestra empresa\nASIGNATURA:\nBASE DE DATOS 2\nDOCENTE:\nRichard Yuri Mercado Rivas\nINTEGRANTES:\n● Muñoz De La Cruz Marco Antonio\n● Ccente Mejia Jose carlos\n● Guillermo Erazo Enrique\n● Crispin Bendezu Rick Bernie\n● Chuquimantari Avila Jairo Sam\nHUANCAYO"
+  },
+  {
+    "page": 2,
+    "width": 596,
+    "height": 842,
+    "chars": 1373,
+    "text": "ÍNDICE\n1. INTRODUCCIÓN Y OBJETIVOS 4\n1.1. Contexto de la Empresa: Retail S.A 4\n1.2. Objetivo General 4\n1.3. Objetivos Específicos 4\n2. CONCEPTOS BÁSICOS, ARQUITECTURA Y APLICACIONES DE DWH Y BI 6\n2.1. Componente 1: Data Warehouse Centralizado y Aplicación Comercial 6\n2.2. Componente 2: Data Marts Departamentales (Área de Finanzas) 6\n2.3. Componente 3: Herramientas de Visualización y Análisis OLAP (Power BI) 6\n3. PROCESO ETL: DEFINICIÓN, FASES Y HERRAMIENTAS 8\n3.1. Fase de Extracción (Extract) de Fuentes Transaccionales 8\n3.2. Fase de Transformación (Transform) y Homologación de Datos 8\n3.3. Fase de Carga (Load) Incremental y Planificación Nocturna 9\n3.4. Selección de Herramientas de Integración (Apache Hop y AWS Glue) 9\n4. MODELADO DIMENSIONAL Y DISEÑO DE TABLAS 10\n4.1. Justificación del Diseño del Esquema en Estrella 10\n4.2. Definición y Atributos de las Tablas de Dimensiones (dim_tiempo, dim_producto,\ndim_tienda) 10\n4.3. Definición y Métricas de la Tabla de Hechos (hecho_ventas) 10\n4.4. Script de Código SQL: DDL Completo para Creación de la Base de Datos y Tablas\n11\n4.5. Evidencia de Modelado: Diagrama de Entidad-Relación de la Base de Datos 13\n5. ESTRATEGIAS DE RENDIMIENTO Y ESCALABILIDAD EN DATA WAREHOUSES 14\n5.1. Estrategia A: Vistas Materializadas (Agregaciones Precalculadas) 14\n5.1.1. Fundamento Técnico y Optimización de Consultas Analíticas 14"
+  },
+  {
+    "page": 3,
+    "width": 596,
+    "height": 842,
+    "chars": 722,
+    "text": "5.1.2. Script de Código SQL 14\n5.1.3. Evidencia de Rendimiento: Mensaje de Éxito del Servidor 16\n5.2. Estrategia B: Particionamiento de Tablas por Rango Temporal 16\n5.2.1. Fundamento Técnico y Reducción del Escaneo de Discos 16\n5.2.2. Script de Código SQL: Creación de hecho_ventas_particionada (2025 - 2026)\n16\n5.2.3. Evidencia de Escalabilidad: Estructura de Particiones en el Gestor BD 18\n6. EVALUACIÓN DEL IMPACTO EN LA TOMA DE DECISIONES Y CONCLUSIONES 18\n6.1. Evaluación del Impacto Esperado en la Gestión Comercial (ROI de Información) 18\n6.2. Conclusiones sobre la Arquitectura de BI e Integración de Datos 19\n6.3. Conclusiones sobre el Modelo Dimensional y Estrategias Técnicas 19\n7. REFERENCIAS BIBLIOGRÁFICAS 19"
+  },
+  {
+    "page": 4,
+    "width": 596,
+    "height": 842,
+    "chars": 1493,
+    "text": "1. INTRODUCCIÓN Y OBJETIVOS\n1.1. Contexto de la Empresa: Retail S.A\nEs una organización en constante crecimiento dedicada a la comercialización de\nproductos de consumo masivo a nivel nacional. En la actualidad, los datos\ngenerados por sus operaciones se encuentran aislados en sistemas transaccionales\nheterogéneos (silos de información): las tiendas físicas registran sus movimientos en\nun entorno local, mientras que la plataforma de comercio electrónico opera de forma\nindependiente. Esta dispersión de la información impide que la alta gerencia\ndisponga de una visión unificada, lo que ralentiza la generación de informes\ncomerciales estratégicos, elevando el riesgo de quiebres de stock y pérdida de\noportunidades de mercado.\n1.2. Objetivo General\nDiseñar una solución técnica e integral de Data Warehouse (DWH) y Business\nIntelligence (BI) para Retail S.A., que unifique los orígenes de datos operacionales\nen un repositorio analítico centralizado, agilizando y optimizando el proceso de toma\nde decisiones estratégicas.\n1.3. Objetivos Específicos\n○ Establecer la arquitectura de Business Intelligence definiendo sus\ncomponentes clave y sus aplicaciones en la realidad de la empresa.\n○ Estructurar de forma lógica las tres fases del proceso ETL (Extracción,\nTransformación y Carga) para asegurar la calidad y consistencia de los datos\nmigrados.\n○ Diseñar un modelo dimensional óptimo bajo un esquema en estrella\nmediante la declaración del código DDL (Data Definition Language) estándar."
+  },
+  {
+    "page": 5,
+    "width": 596,
+    "height": 842,
+    "chars": 196,
+    "text": "○ Proponer e implementar scripts de optimización mediante vistas\nmaterializadas y particionamiento físico de tablas para asegurar el\nrendimiento y la escalabilidad de la infraestructura analítica."
+  },
+  {
+    "page": 6,
+    "width": 596,
+    "height": 842,
+    "chars": 1765,
+    "text": "2. CONCEPTOS BÁSICOS, ARQUITECTURA Y APLICACIONES DE DWH Y\nBI\nPara solventar las debilidades operativas de Retail S.A., se plantea una arquitectura\nmoderna de Inteligencia de Negocios dividida en tres componentes esenciales:\n2.1. Componente 1: Data Warehouse Centralizado y Aplicación Comercial\nEl Data Warehouse es el núcleo de la solución; un repositorio de datos orientado al\ntema, integrado, variable en el tiempo y no volátil. Su aplicación comercial en la\nempresa consiste en recopilar y homogeneizar el histórico de ventas de las tiendas\nfísicas (alojado originalmente en Microsoft SQL Server) y sincronizarlo con el flujo\ntransaccional del e-commerce. De este modo, se eliminan las discrepancias de\nformato y se consolida un histórico corporativo libre de duplicados.\n2.2. Componente 2: Data Marts Departamentales (Área de Finanzas)\nUn Data Mart es un subconjunto de datos estructurado a partir del Data Warehouse\ncentralizado, diseñado específicamente para satisfacer las necesidades de análisis\nde un área o departamento en particular. Para Retail S.A., se proyecta la creación\ndel Data Mart de Finanzas. Este entorno aislado permitirá a los analistas financieros\nconsultar proyecciones, rentabilidad y márgenes de ganancia mensuales sin\nsobrecargar la base de datos principal y sin interferir con las consultas de otras\náreas de la empresa como Logística o Recursos Humanos.\n2.3. Componente 3: Herramientas de Visualización y Análisis OLAP\nLas herramientas de visualización actúan como la interfaz interactiva entre los datos\nalmacenados y el usuario final, permitiendo la exploración de datos\nmultidimensionales (OLAP). En este proyecto se define a Retail S.A dashboard\ncomo la herramienta estándar. Su aplicación práctica consistirá en el despliegue de"
+  },
+  {
+    "page": 7,
+    "width": 596,
+    "height": 842,
+    "chars": 211,
+    "text": "cuadros de mando dinámicos para la Gerencia Comercial, facilitando la visualización\ninmediata de indicadores clave como el Ticket Promedio, la Tasa de Retención de\nClientes y el Top 10 de Productos Más Vendidos."
+  },
+  {
+    "page": 8,
+    "width": 596,
+    "height": 842,
+    "chars": 1405,
+    "text": "3. PROCESO ETL: DEFINICIÓN, FASES Y HERRAMIENTAS\nEl proceso ETL (Extracción, Transformación y Carga) representa la tubería técnica que\ngarantiza que los datos operativos crudos se conviertan en información limpia y apta para el\nanálisis dentro del DWH.\n3.1. Fase de Extracción (Extract) de Fuentes Transaccionales\nEn esta etapa inicial, se capturan los datos de interés analítico desde los sistemas\nde origen (ERP, CRM y archivos planos de proveedores). La extracción se programa\nde manera incremental y nocturna para salvaguardar el rendimiento de los sistemas\nde producción. Un ejemplo concreto es la extracción diaria de las ventas registradas\npor código de barras en los puntos de venta tradicionales y de los archivos log\ngenerados por la aplicación móvil.\n3.2. Fase de Transformación (Transform) y Homologación de Datos\nEs la fase más compleja, enfocada en la calidad del dato. Aquí los datos extraídos\nse someten a reglas de negocio para corregir anomalías. Los ejemplos aplicados\npara la organización abarcan:\nLa conversión de las ventas realizadas en dólares a la moneda local (Soles)\nutilizando el tipo de cambio oficial del día de la transacción.\nLa estandarización de los registros de clientes (unificando formatos donde un campo\nvacío o con texto nulo se homologue a \"No Registrado\").\nLa duplicación de códigos SKU pertenecientes a los mismos productos distribuidos\npor distintos proveedores."
+  },
+  {
+    "page": 9,
+    "width": 596,
+    "height": 842,
+    "chars": 914,
+    "text": "3.3. Fase de Carga (Load) Incremental y Planificación Nocturna\nFinalmente, los registros limpios y estructurados se insertan en el Data Warehouse.\nSe adopta una estrategia de carga incremental, lo que significa que el proceso\nautomatizado identifica y añade únicamente las filas creadas o modificadas en las\núltimas 24 horas, evitando la sobrescritura total del histórico y minimizando el uso de\ncómputo en el servidor.\n3.4. Selección de Herramientas de Integración (Apache Hop y AWS Glue)\nSe han seleccionado dos soluciones complementarias: Apache Hop por su interfaz\ngráfica intuitiva, ideal para el diseño visual de los flujos de orquestación de datos y\nmanejo de metadatos por parte del equipo técnico; y AWS Glue, un servicio\nserverless administrado en la nube que permite ejecutar tareas ETL de alta\ndemanda con escalabilidad automática cuando el volumen diario de registros se\nincremente significativamente."
+  },
+  {
+    "page": 10,
+    "width": 596,
+    "height": 842,
+    "chars": 1467,
+    "text": "4. MODELADO DIMENSIONAL Y DISEÑO DE TABLAS\n4.1. Justificación del Diseño del Esquema en Estrella\nPara estructurar el repositorio se optó por un Modelo Dimensional en Estrella. A\ndiferencia de las bases de datos transaccionales tradicionales que buscan la\nnormalización estricta para evitar la redundancia, el DWH requiere desnormalización\nintencional. Este enfoque disminuye drásticamente el número de combinaciones de\ntablas (JOINs), logrando que las consultas analíticas complejas que agrupan\nmillones de registros se ejecuten en pocos segundos.\n4.2. Definición y Atributos de las Tablas de Dimensiones (dim_tiempo,\ndim_producto, dim_tienda)\nLas dimensiones representan el contexto del negocio; responden a las preguntas de\ncuándo, qué y dónde ocurrió un evento:\ndim_tiempo: Contiene la granularidad de las fechas desglosadas en atributos\nprecalculados (anio, trimestre, mes, nombre_mes, dia_semana).\ndim_producto: Almacena las características de los artículos a la venta\n(codigo_sku, nombre_producto, categoria, marca, precio_lista).\ndim_tienda: Registra la información física del punto de venta (nombre_tienda,\nciudad, region, gerente_tienda).\n4.3. Definición y Métricas de la Tabla de Hechos (hecho_ventas)\nhecho_ventas: Es la tabla central del modelo estrella. Alberga las claves foráneas\n(FOREIGN KEYs) que apuntan de forma directa a las dimensiones y guarda las\nmétricas cuantitativas numéricas del negocio: cantidad_vendida, monto_total\ny descuento_aplicado."
+  },
+  {
+    "page": 11,
+    "width": 596,
+    "height": 842,
+    "chars": 897,
+    "text": "4.4. Script de Código SQL: DDL Completo para Creación de la Base de Datos y\nTablas\n-- =========================================================\n-- 1. CREACIÓN DE LA BASE DE DATOS DEL DATA WAREHOUSE\n-- =========================================================\nCREATE DATABASE dwh_retail_sa;\n-- =========================================================\n-- 2. CREACIÓN DE LAS TABLAS DE DIMENSIONES (CONTEXTO)\n-- =========================================================\nCREATE TABLE dim_tiempo (\nid_tiempo INT PRIMARY KEY,\nfecha DATE NOT NULL,\nanio INT NOT NULL,\ntrimestre INT NOT NULL,\nmes INT NOT NULL,\nnombre_mes VARCHAR(20) NOT NULL,\ndia_semana VARCHAR(20) NOT NULL\n);\nCREATE TABLE dim_producto (\nid_producto INT PRIMARY KEY,\ncodigo_sku VARCHAR(50) NOT NULL,\nnombre_producto VARCHAR(100) NOT NULL,\ncategoria VARCHAR(50) NOT NULL,\nmarca VARCHAR(50) NOT NULL,\nprecio_lista NUMERIC(10,2) NOT NULL\n);"
+  },
+  {
+    "page": 12,
+    "width": 596,
+    "height": 842,
+    "chars": 877,
+    "text": "CREATE TABLE dim_tienda (\nid_tienda INT PRIMARY KEY,\nnombre_tienda VARCHAR(100) NOT NULL,\nciudad VARCHAR(50) NOT NULL,\nregion VARCHAR(50) NOT NULL,\ngerente_tienda VARCHAR(100) NOT NULL\n);\n-- =========================================================\n-- 3. CREACIÓN DE LA TABLA DE HECHOS CENTRAL (MÉTRICAS)\n-- =========================================================\nCREATE TABLE hecho_ventas (\nid_venta INT IDENTITY(1,1) PRIMARY KEY, -- Se cambia SERIAL por INT\nIDENTITY(1,1)\nid_tiempo INT NOT NULL,\nid_producto INT NOT NULL,\nid_tienda INT NOT NULL,\ncantidad_vendida INT NOT NULL,\nmonto_total NUMERIC(12,2) NOT NULL,\ndescuento_aplicado NUMERIC(10,2) NOT NULL,\n-- Restricciones de Llaves Foráneas\nFOREIGN KEY (id_tiempo) REFERENCES dim_tiempo(id_tiempo),\nFOREIGN KEY (id_producto) REFERENCES dim_producto(id_producto),\nFOREIGN KEY (id_tienda) REFERENCES dim_tienda(id_tienda)\n);"
+  },
+  {
+    "page": 13,
+    "width": 596,
+    "height": 842,
+    "chars": 76,
+    "text": "4.5. Evidencia de Modelado: Diagrama de Entidad-Relación de la Base de Datos"
+  },
+  {
+    "page": 14,
+    "width": 596,
+    "height": 842,
+    "chars": 1078,
+    "text": "5. ESTRATEGIAS DE RENDIMIENTO Y ESCALABILIDAD EN DATA\nWAREHOUSES\nCon el fin de garantizar que la plataforma responda de forma óptima a pesar del incremento\nmasivo en el volumen transaccional de Retail S.A., se definen e implementan dos\nestrategias a nivel de motor de base de datos:\n5.1. Estrategia A: Vistas Materializadas (Agregaciones Precalculadas)\n5.1.1. Fundamento Técnico y Optimización de Consultas Analíticas\nUna vista materializada calcula los resultados de una consulta compleja de\nantemano y los almacena físicamente en el disco duro de la base de datos.\nEsto elimina la necesidad de escanear la tabla de hechos fila por fila cada\nvez que un directivo ejecute un reporte, reduciendo los tiempos de carga en\nherramientas de BI de minutos a milisegundos.\n5.1.2. Script de Código SQL\nUSE dwh_retail_sa;\nGO\n-- 1. CREAR LA VISTA CON REGLAS ESTRICTAS DE SQL SERVER (WITH\nSCHEMABINDING)\nCREATE VIEW dbo.vw_resumen_ventas_mensual\nWITH SCHEMABINDING\nAS\nSELECT\nt.anio,\nt.nombre_mes,\np.categoria,\nSUM(h.cantidad_vendida) AS total_unidades,\nSUM(h.monto_total) AS total_ingresos,"
+  },
+  {
+    "page": 15,
+    "width": 596,
+    "height": 842,
+    "chars": 516,
+    "text": "COUNT_BIG(*) AS conteo_filas -- Requerido obligatoriamente por SQL\nServer para poder indexar\nFROM dbo.hecho_ventas h\nJOIN dbo.dim_tiempo t ON h.id_tiempo = t.id_tiempo\nJOIN dbo.dim_producto p ON h.id_producto = p.id_producto\nGROUP BY t.anio, t.nombre_mes, p.categoria;\nGO\n-- 2. TRANSFORMARLA EN \"MATERIALIZADA\" CREANDO UN ÍNDICE\nCLÚSTER\n-- Esto guarda los datos físicamente en el disco duro\nCREATE UNIQUE CLUSTERED INDEX IX_vw_resumen_ventas_mensual\nON dbo.vw_resumen_ventas_mensual (anio, nombre_mes, categoria);\nGO"
+  },
+  {
+    "page": 16,
+    "width": 596,
+    "height": 842,
+    "chars": 407,
+    "text": "5.1.3. Evidencia de Rendimiento: Mensaje de Éxito del Servidor\n5.2. Estrategia B: Particionamiento de Tablas por Rango Temporal\n5.2.1. Fundamento Técnico y Reducción del Escaneo de Discos\nEl particionamiento físico divide una tabla masiva en subtablas lógicas e\nindependientes basadas en un valor clave (generalmente una variable\ntemporal). Al realizar una consulta analítica sobre un periodo específico, el"
+  },
+  {
+    "page": 17,
+    "width": 596,
+    "height": 842,
+    "chars": 1036,
+    "text": "motor lee de forma exclusiva el fragmento de datos correspondiente,\nignorando el resto del histórico, optimizando drásticamente las lecturas en\ndisco.\n5.2.2. Script de Código SQL: Creación de hecho_ventas_particionada\n(2025 - 2026)\nUSE dwh_retail_sa;\nGO\n-- 1. CREAR LA FUNCIÓN DE PARTICIÓN\n-- Define los límites lógicos. El rango 'RIGHT' indica que el valor límite\npertenece a la partición de la derecha.\nCREATE PARTITION FUNCTION pf_VentasPorAnio (INT)\nAS RANGE RIGHT FOR VALUES (20250101, 20260101);\nGO\n-- 2. CREAR EL ESQUEMA DE PARTICIÓN\n-- Mapea las particiones al almacenamiento. Para este ejemplo académico,\nusamos '[PRIMARY]' para todas.\nCREATE PARTITION SCHEME ps_VentasPorAnio\nAS PARTITION pf_VentasPorAnio\nALL TO ([PRIMARY]);\nGO\n-- 3. CREAR LA TABLA DE HECHOS ASOCIADA AL ESQUEMA DE\nPARTICIÓN\n-- Nota cómo al final se le indica que se creará sobre el esquema\n'ps_VentasPorAnio' usando la columna 'id_tiempo'\nCREATE TABLE hecho_ventas_particionada (\nid_venta INT IDENTITY(1,1),\nid_tiempo INT NOT NULL,\nid_producto INT NOT NULL,"
+  },
+  {
+    "page": 18,
+    "width": 596,
+    "height": 842,
+    "chars": 728,
+    "text": "id_tienda INT NOT NULL,\ncantidad_vendida INT NOT NULL,\nmonto_total NUMERIC(12,2) NOT NULL,\ndescuento_aplicado NUMERIC(10,2) NOT NULL\n-- SQL Server exige que la columna de partición forme parte de la llave\nprimaria si se define una\n) ON ps_VentasPorAnio (id_tiempo);\nGO\n5.2.3. Evidencia de Escalabilidad: Estructura de Particiones en el Gestor BD\n6. EVALUACIÓN DEL IMPACTO EN LA TOMA DE DECISIONES Y\nCONCLUSIONES\n6.1. Evaluación del Impacto Esperado en la Gestión Comercial (ROI de\nInformación)\nLa implementación de la solución propuesta provocará un cambio de paradigma\nradical en el gobierno de datos de Retail S.A. Actualmente, el tiempo promedio\nrequerido por el departamento de sistemas para consolidar un informe mensual es"
+  },
+  {
+    "page": 19,
+    "width": 596,
+    "height": 842,
+    "chars": 1762,
+    "text": "de cinco días hábiles, entregando información reactiva y propensa a errores de\ndigitación humana.\nCon el Data Warehouse operativo, este ciclo de tiempo se reducirá a consultas\ninteractivas de pocos segundos en Power BI con datos actualizados diariamente de\nforma automatizada. El impacto directo se traducirá en la capacidad de la Gerencia\nde Comercialización para detectar caídas súbitas en las tendencias de ventas de\nuna región específica, identificar productos de baja rotación de inmediato y activar\ncampañas promocionales dinámicas en menos de 24 horas, maximizando la agilidad\nde respuesta competitiva en el mercado.\n6.2. Conclusiones sobre la Arquitectura de BI e Integración de Datos\nLa consolidación de una arquitectura formal de Inteligencia de Negocios,\nestructurada a través de un DWH centralizado y Data Marts especializados, pone fin\na los silos de información operativa. Se concluye que el diseño metódico de las\netapas del proceso ETL (Extracción, Transformación y Carga) dota a la organización\nde una \"única fuente de verdad\", garantizando que todas las gerencias de Retail\nS.A. analizan indicadores unificados y validados técnicamente bajo las mismas\nreglas de negocio.\n6.3. Conclusiones sobre el Modelo Dimensional y Estrategias Técnicas\nEl modelo dimensional en estrella demuestra ser el diseño óptimo para entornos\nanalíticos debido a su simplicidad estructural y velocidad de respuesta. Asimismo, el\ndesarrollo técnico de este informe comprueba que la correcta aplicación de\nconfiguraciones de rendimiento avanzadas —como el particionamiento de tablas por\nrango y el uso estratégico de vistas materializadas— es vital para que el ecosistema\nanalítico conserve su agilidad operativa frente a la escalabilidad de datos masivos a\nlargo plazo."
+  },
+  {
+    "page": 20,
+    "width": 596,
+    "height": 842,
+    "chars": 443,
+    "text": "7. ANEXOS\n- Simulador de un dashboard para el DATA WAREHOUSE:\nhttps://informe-ten.vercel.app/\n8. REFERENCIAS BIBLIOGRÁFICAS\nInmon, W. H. (2005). Building the Data Warehouse (4ta ed.). John Wiley & Sons.\nKimball, R., & Ross, M. (2013). The Data Warehouse Toolkit: The Definitive Guide to\nDimensional Modeling (3ra ed.). John Wiley & Sons.\nSherman, R. (2014). Business Intelligence Guidebook: From Data Integration to\nAnalytics. Morgan Kaufmann."
+  }
+]
